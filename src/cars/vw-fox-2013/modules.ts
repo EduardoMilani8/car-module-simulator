@@ -3,7 +3,7 @@ import type { CarModule, GuideStep, Vec3 } from '../types'
 /** Pontos do carro usados mais de uma vez. */
 export const P = {
   battery: [1.52, 0.8, -0.5] as Vec3,
-  fuseBox: [0.66, 0.79, -0.655] as Vec3,
+  fuseBox: [0.57, 0.8, -0.56] as Vec3,
   obd: [0.52, 0.6, -0.36] as Vec3,
   cluster: [0.7, 0.99, -0.36] as Vec3,
   engine: [1.42, 0.66, 0.08] as Vec3,
@@ -22,7 +22,7 @@ export const P = {
 }
 
 const outside: Vec3 = [1.9, 1.75, -3.3]
-const throughDoor: Vec3 = [-0.25, 1.05, -1.55]
+const throughDoor: Vec3 = [-0.42, 1.02, -1.12]
 
 const prepare: GuideStep[] = [
   {
@@ -46,8 +46,8 @@ const underDash = (last: GuideStep): GuideStep[] => [
   {
     title: 'Abra a porta do motorista',
     text: 'O acesso é pelo lado do motorista. Empurre o banco todo para trás.',
-    camera: [0.1, 1.35, -2.6],
-    target: [0.5, 0.8, -0.5],
+    camera: [-1.3, 1.45, -2.9],
+    target: [0.35, 0.75, -0.5],
     action: 'door-open',
   },
   {
@@ -75,7 +75,7 @@ const engine: CarModule = {
     text: 'No cofre do motor. A posição exata não foi confirmada em fonte aberta: siga o conector grande, de 80 pinos.',
     confidence: 'aproximado',
   },
-  connectors: [{ id: 'T80b', pins: 80, label: 'Central do motor' }],
+  connectors: [{ id: 'T80b', pins: 80, label: '' }],
   connectorsConfidence: 'documentado',
   links: [
     { label: 'Injetores e bobina', to: P.engine, kind: 'saida' },
@@ -144,7 +144,7 @@ const airbag: CarModule = {
   bus: 'tracao',
   optional: 'Só em carros com airbag. Ele virou obrigatório no Brasil em 2014.',
   place: { text: 'No túnel central, embaixo do console.', confidence: 'aproximado' },
-  connectors: [{ id: 'T75a', pins: 75, label: 'Central do airbag' }],
+  connectors: [{ id: 'T75a', pins: 75, label: '' }],
   connectorsConfidence: 'documentado',
   links: [
     { label: 'Bolsa do motorista', to: [0.42, 0.93, -0.36], kind: 'saida' },
@@ -168,7 +168,7 @@ const cluster: CarModule = {
   bus: 'tracao',
   partNumber: '5Z0 920 860',
   place: { text: 'Atrás do volante.', confidence: 'documentado' },
-  connectors: [{ id: 'T32a', pins: 32, label: 'Painel' }],
+  connectors: [{ id: 'T32a', pins: 32, label: '' }],
   connectorsConfidence: 'documentado',
   links: [
     { label: 'Boia do tanque', to: P.pump, kind: 'entrada' },
@@ -206,9 +206,9 @@ const comfort: CarModule = {
     confidence: 'aproximado',
   },
   connectors: [
-    { id: 'T23a', pins: 23, label: 'Conector de 23 pinos' },
-    { id: 'T12b', pins: 12, label: 'Conector de 12 pinos' },
-    { id: 'T12c', pins: 12, label: 'Conector de 12 pinos' },
+    { id: 'T23a', pins: 23, label: '' },
+    { id: 'T12b', pins: 12, label: '' },
+    { id: 'T12c', pins: 12, label: '' },
   ],
   connectorsConfidence: 'aproximado',
   links: [
@@ -242,7 +242,7 @@ const supply: CarModule = {
   size: [0.1, 0.06, 0.12],
   bus: 'conforto',
   place: { text: 'Atrás do painel, junto do suporte de relés.', confidence: 'aproximado' },
-  connectors: [{ id: 'T18b', pins: 18, label: 'Conector de 18 pinos' }],
+  connectors: [{ id: 'T18b', pins: 18, label: '' }],
   connectorsConfidence: 'documentado',
   links: [
     { label: 'Farol e seta esquerdos', to: P.lampFL, kind: 'saida' },

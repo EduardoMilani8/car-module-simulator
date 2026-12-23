@@ -57,7 +57,7 @@ for (const endereco of ${addresses}) {
       title: 'Travar as portas ao andar',
       summary: 'Liga o travamento automático e escolhe a velocidade.',
       writes: true,
-      tryIt: 'Aperte "Andar" e veja as portas travarem.',
+      tryIt: 'Aperte "Simular 40 km/h" e veja as portas travarem.',
       code: `const modulo = await car.open('${body}')
 
 // Leia e anote a codificação antes de mudar. Esse é o seu backup.
@@ -130,7 +130,7 @@ await modulo.close()
       title: 'Ver o motor ao vivo',
       summary: 'Lê rotação, temperatura, velocidade e tensão várias vezes.',
       writes: false,
-      tryIt: 'Aperte "Andar" enquanto o código roda.',
+      tryIt: 'Aperte "Simular 40 km/h" enquanto o código roda.',
       code: `const motor = await car.open('01')
 
 for (let i = 0; i < 12; i++) {
